@@ -116,7 +116,7 @@ pip install -r requirements.txt
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Harry160820/travel-mlops-capstone.git
+git clone https://github.com/Harry160820/travel_price_prediction_mlops.git
 cd travel-mlops-capstone
 ```
 
