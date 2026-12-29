@@ -243,20 +243,21 @@ docker compose up
         col1, col2 = st.columns(2)
         
         with col1:
-            from_city = st.text_input("From City", value="New York")
-            to_city = st.text_input("To City", value="Los Angeles")
-            flight_type = st.selectbox("Flight Type", 
-                                      ["Economy", "Business", "First Class", "Premium Economy"])
-            agency = st.text_input("Preferred Agency", value="SkyWings")
+            cities = ['Aracaju (SE)', 'Brasilia (DF)', 'Campo Grande (MS)', 'Florianopolis (SC)', 'Natal (RN)',
+                      'Recife (PE)', 'Rio de Janeiro (RJ)', 'Salvador (BH)', 'Sao Paulo (SP)']
+            from_city = st.selectbox("From City", cities, index=5)
+            to_city = st.selectbox("To City", cities, index=3)
+            flight_type = st.selectbox("Flight Type", ['economic', 'premium', 'firstClass'])
+            agency = st.selectbox("Agency", ['FlyingDrops', 'CloudFy', 'Rainbow'])
             
         with col2:
-            distance = st.number_input("Distance (km)", min_value=0, value=4000, step=100)
-            time = st.number_input("Flight Time (hours)", min_value=0.0, value=5.5, step=0.5)
+            distance = st.number_input("Distance (km)", min_value=0.0, value=676.53)
+            time = st.number_input("Flight Time (hours)", min_value=0.0, value=1.76)
             travel_date = st.date_input("Travel Date", value=date.today())
             age = st.number_input("Age", min_value=18, max_value=100, value=30)
         
-        gender = st.selectbox("Gender", ["Male", "Female", "Other"])
-        company = st.text_input("Company", value="TechCorp")
+        gender = st.selectbox("Gender", ['male', 'female', 'none'])
+        company = st.selectbox("Company", ['4You', 'Acme Factory', 'Monsters CYA', 'Umbrella LTDA', 'Wonka Company'])
         
         if st.button("🔮 Predict Price", type="primary"):
             with st.spinner("Calculating price..."):
@@ -416,7 +417,7 @@ docker compose up
         
         st.write("Get personalized hotel recommendations based on your preferences.")
         
-        user_code = st.number_input("User Code"+"1", min_value=0, max_value=1339, value=100, step=1)
+        user_code = st.number_input("User Code", min_value=0, max_value=1339, value=1, step=1)
         
         col1, col2 = st.columns(2)
         
@@ -535,7 +536,8 @@ docker compose up
                         with col2:
                             st.metric("Total Hotels", f"{models['hotel_recommendation'].get('num_hotels', 0):,}")
                         with col3:
-                            st.metric("Precision@5", f"{models['hotel_recommendation'].get('precision_at_5', 0):.4f}")
+                            p = models['hotel_recommendation'].get('precision_at_5')
+                            st.metric("Precision@5", "N/A" if p is None else f"{p:.4f}")
                     else:
                         st.warning("❌ Not loaded - " + models.get('hotel_recommendation', {}).get('message', ''))
                         

@@ -11,6 +11,8 @@ x-airflow-common: &airflow-common
   volumes:
     - ./dags:/opt/airflow/dags
     - ./requirements.txt:/requirements.txt
+    - ./models:/opt/airflow/models
+    - ./deployment:/opt/deployment/models
   depends_on:
     - postgres
 
@@ -54,6 +56,8 @@ services:
     volumes:
       - ./dags:/opt/airflow/dags
       - ./requirements.txt:/requirements.txt
+      - ./models:/opt/airflow/models
+      - ./deployment:/opt/deployment/models
       - ../data:/opt/airflow/data       # <-- your added volume
 
   airflow-scheduler:
@@ -68,6 +72,8 @@ services:
     volumes:
       - ./dags:/opt/airflow/dags
       - ./requirements.txt:/requirements.txt
+      - ./models:/opt/airflow/models
+      - ./deployment:/opt/deployment/models
       - ../data:/opt/airflow/data       # <-- your added volume
 
 volumes:

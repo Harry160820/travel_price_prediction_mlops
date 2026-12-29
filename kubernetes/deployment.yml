@@ -15,35 +15,6 @@ data:
   FLASK_ENV: "production"
 
 ---
-# PersistentVolume for model files
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: model-files-pv
-spec:
-  capacity:
-    storage: 1Gi
-  accessModes:
-    - ReadOnlyMany
-  hostPath:
-    path: /run/desktop/mnt/host/c/Users/dell/OneDrive/Desktop/Travel_mlops_capston_project/notebooks
-    type: Directory
-
----
-# PersistentVolumeClaim for model files
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: model-files-pvc
-  namespace: default
-spec:
-  accessModes:
-    - ReadOnlyMany
-  resources:
-    requests:
-      storage: 1Gi
-
----
 # Deployment for Flask API
 apiVersion: apps/v1
 kind: Deployment
@@ -81,12 +52,6 @@ spec:
               key: FLASK_ENV
         - name: PYTHONUNBUFFERED
           value: "1"
-        - name: MODEL_PATH
-          value: "/app/models/"
-        volumeMounts:
-        - name: model-files
-          mountPath: /app/models
-          readOnly: true
         resources:
           requests:
             memory: "512Mi"
@@ -110,10 +75,6 @@ spec:
           periodSeconds: 5
           timeoutSeconds: 3
           failureThreshold: 3
-      volumes:
-      - name: model-files
-        persistentVolumeClaim:
-          claimName: model-files-pvc
       restartPolicy: Always
 
 ---

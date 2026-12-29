@@ -187,7 +187,8 @@ def preprocess_flight_input(data):
         features['distance_time_ratio'] = features['distance'] / (features['time'] + 0.1)
         features['is_long_distance'] = 1 if features['distance'] > 2000 else 0
         features['is_long_duration'] = 1 if features['time'] > 3 else 0
-        features['age_group_encoded'] = min(int(features['age'] / 15), 3)
+        age = features['age']
+        features['age_group_encoded'] = 0 if age <= 25 else 1 if age <= 35 else 2 if age <= 50 else 3
         
         # Create feature array in correct order
         feature_array = []
@@ -404,7 +405,7 @@ def recommend_hotels():
         n_recommendations = data.get('n_recommendations', 5)
         method = data.get('method', 'hybrid')
         
-        if not user_code:
+        if user_code is None:
             return jsonify({'error': 'user_code is required'}), 400
         
         # Get components from recommender system
@@ -491,8 +492,8 @@ def model_info():
         if models_loaded['flight_price']:
             result['models']['flight_price'] = {
                 'type': flight_metadata.get('model_type'),
-                'test_r2': flight_metadata.get('metrics', {}).get('test_r2'),
-                'test_rmse': flight_metadata.get('metrics', {}).get('test_rmse'),
+                'test_r2': flight_metadata.get('test_r2'),
+                'test_rmse': flight_metadata.get('test_rmse'),
                 'training_date': flight_metadata.get('training_date'),
                 'available': True
             }

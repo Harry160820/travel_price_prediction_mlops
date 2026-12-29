@@ -22,7 +22,7 @@ warnings.filterwarnings('ignore')
 # ============================================================================
 
 # Set MLFlow tracking URI (change to your MLFlow server URL)
-mlflow.set_tracking_uri("http://localhost:5000")  # Or use "file:///path/to/mlruns"
+mlflow.set_tracking_uri("http://localhost:5001")  # Or use "file:///path/to/mlruns"
 
 # Set experiment name
 EXPERIMENT_NAME = "Flight_Price_Prediction"
@@ -78,7 +78,7 @@ feature_cols = [
     'flightType_encoded', 'agency_encoded',
     'day_of_week', 'month', 'is_weekend',
     'age', 'gender_encoded', 'company_encoded',
-    'price_per_km', 'speed', 'age_group'
+    'speed', 'age_group'
 ]
 
 # Prepare data

@@ -185,7 +185,7 @@ def train_model(**kwargs):
         'flightType_encoded', 'agency_encoded',
         'day_of_week', 'month', 'is_weekend',
         'age', 'gender_encoded', 'company_encoded',
-        'price_per_km', 'speed', 'age_group'
+        'speed', 'age_group'
     ]
     
     # Prepare data
